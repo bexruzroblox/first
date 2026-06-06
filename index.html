@@ -1,0 +1,511 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .lib-root {
+    background: linear-gradient(135deg, #1a0a2e 0%, #16213e 40%, #0f3460 100%);
+    min-height: 100vh;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: #e8d5b7;
+    padding: 0 0 3rem;
+  }
+
+  .lib-header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    border-bottom: 1px solid rgba(232,213,183,0.15);
+    background: rgba(0,0,0,0.3);
+    margin-bottom: 1.5rem;
+  }
+
+  .lib-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #f0c87a;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 30px rgba(240,200,122,0.3);
+  }
+
+  .lib-header p {
+    font-size: 1rem;
+    color: rgba(232,213,183,0.6);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+
+  .lib-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: #f0c87a;
+    font-weight: 600;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(232,213,183,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .search-bar input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(240,200,122,0.2);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: #e8d5b7;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .search-bar input:focus {
+    border-color: rgba(240,200,122,0.5);
+  }
+
+  .search-bar input::placeholder {
+    color: rgba(232,213,183,0.3);
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(240,200,122,0.15);
+    border-radius: 20px;
+    padding: 0.35rem 0.9rem;
+    color: rgba(232,213,183,0.7);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(240,200,122,0.15);
+    border-color: rgba(240,200,122,0.5);
+    color: #f0c87a;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .book-card {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .book-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .book-cover {
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0.6rem;
+    overflow: hidden;
+  }
+
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.75) 100%);
+  }
+
+  .book-cover-title {
+    position: relative;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1.3;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
+
+  .book-cover-author {
+    position: relative;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  .book-lang-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+
+  .lang-ru { background: rgba(211,47,47,0.85); color: white; }
+  .lang-uz { background: rgba(30,136,229,0.85); color: white; }
+
+  .book-info {
+    background: rgba(255,255,255,0.06);
+    padding: 0.5rem 0.6rem;
+    border-radius: 0 0 6px 6px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .book-genre {
+    font-size: 0.65rem;
+    color: rgba(240,200,122,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .book-pages {
+    font-size: 0.65rem;
+    color: rgba(232,213,183,0.4);
+    margin-top: 1px;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal {
+    background: linear-gradient(135deg, #1a0a2e, #16213e);
+    border: 1px solid rgba(240,200,122,0.2);
+    border-radius: 12px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .modal-cover {
+    width: 140px;
+    min-width: 140px;
+    aspect-ratio: 2/3;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .modal-body { flex: 1; }
+
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: #f0c87a;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .modal-author {
+    font-size: 0.9rem;
+    color: rgba(232,213,183,0.6);
+    font-style: italic;
+    margin-bottom: 0.8rem;
+  }
+
+  .modal-meta {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .meta-tag {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    background: rgba(240,200,122,0.12);
+    color: rgba(240,200,122,0.8);
+    border: 1px solid rgba(240,200,122,0.15);
+  }
+
+  .modal-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(232,213,183,0.8);
+    margin-bottom: 1.2rem;
+  }
+
+  .read-btn {
+    background: linear-gradient(135deg, #8B4513, #c0722a);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    color: #f0e6d3;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s;
+  }
+
+  .read-btn:hover { opacity: 0.85; }
+
+  .close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: rgba(232,213,183,0.7);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay { position: fixed; }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: rgba(232,213,183,0.4);
+    font-style: italic;
+    font-size: 1.1rem;
+    grid-column: 1/-1;
+  }
+</style>
+
+<div class="lib-root">
+  <div class="lib-header">
+    <h1>📚 Manga Kutubxonasi</h1>
+    <p>Klassik va zamonaviy adabiyot to'plami</p>
+    <div class="lib-stats">
+      <div class="stat-item"><div class="stat-num" id="total-count">36</div><div class="stat-label">Kitob</div></div>
+      <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">Rus tili</div></div>
+      <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">O'zbek tili</div></div>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Kitob yoki muallif qidiring..." oninput="filterBooks()">
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all', this)">Barchasi</button>
+    <button class="filter-btn" onclick="setFilter('ru', this)">🇷🇺 Rus tili</button>
+    <button class="filter-btn" onclick="setFilter('uz', this)">🇺🇿 O'zbek tili</button>
+    <button class="filter-btn" onclick="setFilter('roman', this)">Roman</button>
+    <button class="filter-btn" onclick="setFilter('hikoya', this)">Hikoya</button>
+    <button class="filter-btn" onclick="setFilter('drama', this)">Drama</button>
+    <button class="filter-btn" onclick="setFilter('fantastika', this)">Fantastika</button>
+  </div>
+
+  <div class="books-grid" id="books-grid"></div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script>
+const books = [
+  { id:1, title:"Vojna i mir", author:"Lev Tolstoy", lang:"ru", genre:"roman", pages:1480, year:1869, color:"#1a3a5c", accent:"#4a9ede", desc:"Rossiyaning Napoleonga qarshi urushi davrida bir necha aristokrat oilalarning hayoti haqida ulkan epik roman. Sevgi, urush, falsafa va insoniyat mavzularini chuqur o'rganadi." },
+  { id:2, title:"Prestupleniye i nakazaniye", author:"Fyodor Dostoyevskiy", lang:"ru", genre:"roman", pages:574, year:1866, color:"#2c1a3a", accent:"#9b59b6", desc:"Talaba Raskolnikov jinoyat sodir etib, vijdon azobidan qutula olmaydi. Psixologik tahlil va axloqiy savollar asosidagi buyuk asar." },
+  { id:3, title:"Master i Margarita", author:"Mixail Bulgakov", lang:"ru", genre:"fantastika", pages:448, year:1967, color:"#1a2c1a", accent:"#27ae60", desc:"Shayton Moskvaga tashrif buyuradi. Ushbu ajoyib roman siyosiy satira, sevgi va falsafani o'ziga xos tarzda uyg'unlashtiradi." },
+  { id:4, title:"Anna Karenina", author:"Lev Tolstoy", lang:"ru", genre:"roman", pages:864, year:1878, color:"#3a1a1a", accent:"#e74c3c", desc:"Jamiyat qoidalari va sevgi o'rtasidagi ziddiyat haqidagi buyuk rus romani. Anna Karenina taqdiri barcha davrlar uchun dolzarb." },
+  { id:5, title:"Idiot", author:"Fyodor Dostoyevskiy", lang:"ru", genre:"roman", pages:672, year:1869, color:"#1a1a3a", accent:"#3498db", desc:"Knyaz Mishkin — sof qalbli odam — murakkab jamiyatga kiradi. Yaxshilik va zulm o'rtasidagi kurash haqidagi asar." },
+  { id:6, title:"Myortviye dushi", author:"Nikolay Gogol", lang:"ru", genre:"roman", pages:352, year:1842, color:"#2c2c1a", accent:"#f39c12", desc:"Chichikov o'lik dehqonlarning nomlarini sotib olish sxemasini o'ylab topadi. Rossiya hayotining hajviy va keskin tasviri." },
+  { id:7, title:"Otsy i deti", author:"Ivan Turgenev", lang:"ru", genre:"roman", pages:256, year:1862, color:"#1a2c2c", accent:"#1abc9c", desc:"Ota-bolalar o'rtasidagi avlodlar ziddiyati. Nihilizm va an'anaviy qadriyatlar kurashi Bazarov timsolida namoyon bo'ladi." },
+  { id:8, title:"Vishnyoviy sad", author:"Anton Chexov", lang:"ru", genre:"drama", pages:112, year:1904, color:"#2c1a2c", accent:"#e91e63", desc:"Zodagon oilaning mulki sotilishi arafasidagi hayot. O'zgarish, eskilik va yangilik to'qnashuvi haqidagi so'nggi dramatik asar." },
+  { id:9, title:"Revizor", author:"Nikolay Gogol", lang:"ru", genre:"drama", pages:96, year:1836, color:"#1a3a2c", accent:"#00bcd4", desc:"Bir shaharcha amaldorlari oddiy mehmonni tekshiruvchi deb o'ylashadi. Poraxo'rlik va ahmoqlik ustidan hajvli komediya." },
+  { id:10, title:"Belaya gvardiya", author:"Mixail Bulgakov", lang:"ru", genre:"roman", pages:320, year:1926, color:"#2a1a0a", accent:"#ff9800", desc:"Fuqarolar urushi davrida Kiyevda Turbin oilasining dramatik kunlari. Vatan, sadoqat va insoniy qadriyatlar haqida." },
+  { id:11, title:"Kapitalyanskaya dochka", author:"Aleksandr Pushkin", lang:"ru", genre:"hikoya", pages:128, year:1836, color:"#0a1a2a", accent:"#607d8b", desc:"Pyotr Grinyov o'z sevgilisi uchun kurashadi. Pugachyov qo'zg'oloni davridagi dramatik voqealar asosida yozilgan tarixiy hikoya." },
+  { id:12, title:"Oblomov", author:"Ivan Goncharov", lang:"ru", genre:"roman", pages:495, year:1859, color:"#1a0a1a", accent:"#9c27b0", desc:"Ilya Oblomov — hayotda hech narsa qilolmaydigan kishi. Rus mentalitetini chuqur tahlil qilgan psixologik roman." },
+  { id:13, title:"Geroi nashego vremeni", author:"Mixail Lermontov", lang:"ru", genre:"roman", pages:192, year:1840, color:"#0a2a1a", accent:"#4caf50", desc:"Pechorin — zamonasining tushkunlik qahramoni. Romantizm va realizm orasida turgan psixologik portret romani." },
+  { id:14, title:"Besy", author:"Fyodor Dostoyevskiy", lang:"ru", genre:"roman", pages:608, year:1872, color:"#1a1a0a", accent:"#cddc39", desc:"Inqilobiy g'oyalar va nihilizmning insonlar ruhiga ta'siri. Dostoyevskiyning siyosiy va falsafiy chuqur asarlaridan biri." },
+  { id:15, title:"Dyadya Vanya", author:"Anton Chexov", lang:"ru", genre:"drama", pages:104, year:1897, color:"#2a0a0a", accent:"#ff5722", desc:"Voyaga yetgan odamlarning boy bergan umidlari va iztirobli kundalik hayoti haqidagi chuqur dramatik asar." },
+  { id:16, title:"Tikhiy Don", author:"Mixail Sholoxov", lang:"ru", genre:"roman", pages:1480, year:1940, color:"#0a1a0a", accent:"#8bc34a", desc:"Don kazaklarining taqdiri Birinchi jahon urushi va inqilob davrida. Nobel mukofoti sohibining epik romanlari." },
+  { id:17, title:"Tri sestry", author:"Anton Chexov", lang:"ru", genre:"drama", pages:112, year:1901, color:"#0a0a2a", accent:"#5c6bc0", desc:"Uch opa-singil Moskvaga qaytishni orzu qiladi. Umid va tushkunlik, vaqt o'tishi va hayotning ma'nosi haqida." },
+  { id:18, title:"Rudin", author:"Ivan Turgenev", lang:"ru", genre:"roman", pages:175, year:1856, color:"#1a2a0a", accent:"#aed581", desc:"Rudin — so'z ustasi, lekin amalda ojiz. Turgenevning sevgi va erkinlik mavzusidagi teran tahlili." },
+  { id:19, title:"O'tkan kunlar", author:"Abdulla Qodiriy", lang:"uz", genre:"roman", pages:376, year:1925, color:"#3a2010", accent:"#d4a054", desc:"Otabek va Kumush sevgisi. O'zbek adabiyotining birinchi romani. Xonlik davri hayoti va sevgi dramasi haqida ulug' asar." },
+  { id:20, title:"Mehrobdan chayon", author:"Abdulla Qodiriy", lang:"uz", genre:"roman", pages:284, year:1929, color:"#103a20", accent:"#5db87a", desc:"Anvar va Ra'no — taqdir ajratgan oshiqlar. Qodiriyning ikkinchi romani, tarixiy va ijtimoiy ziddiyatlar fonida." },
+  { id:21, title:"Sarob", author:"Abdulla Qahhor", lang:"uz", genre:"roman", pages:256, year:1943, color:"#10203a", accent:"#5b9bd5", desc:"Insonning orzular va haqiqat o'rtasidagi iztirobli sayohati. Qahhorning eng kuchli romanlaridan biri." },
+  { id:22, title:"Qo'shchinor chiroqlari", author:"Pirimqul Qodirov", lang:"uz", genre:"roman", pages:320, year:1958, color:"#2a1030", accent:"#a06ad0", desc:"Kolxoz qurilishi davridagi o'zbek qishlog'i hayoti. Yangi va eski hayot o'rtasidagi kurash dramatik tasvirlangan." },
+  { id:23, title:"Yulduzli tunlar", author:"Pirimqul Qodirov", lang:"uz", genre:"roman", pages:448, year:1978, color:"#300a0a", accent:"#e05555", desc:"Bobur mirzo hayoti haqidagi tarixiy roman. Saltanat, sevgi va adabiyot uzviy bog'liq ulug' asar." },
+  { id:24, title:"Ulmas", author:"Oybek", lang:"uz", genre:"roman", pages:352, year:1958, color:"#0a3020", accent:"#40a870", desc:"Urush yillarida bir oilaning sabr-toqat va matonat bilan qiyin kunlarni yengib o'tish tarixi." },
+  { id:25, title:"Navoiy", author:"Oybek", lang:"uz", genre:"roman", pages:400, year:1944, color:"#20100a", accent:"#c87840", desc:"Alisher Navoiy hayoti va ijodi haqida Oybekning buyuk tarixiy romani. O'zbek adabiyotining durdonasi." },
+  { id:26, title:"Dafina", author:"Tohir Malik", lang:"uz", genre:"roman", pages:288, year:1990, color:"#0a1020", accent:"#4080c0", desc:"Sarguzasht va sirli voqealar asosidagi roman. Tohir Malikning o'quvchilarni rom etuvchi detektiv janridagi asari." },
+  { id:27, title:"Shaytanat", author:"Tohir Malik", lang:"uz", genre:"roman", pages:512, year:1995, color:"#100a20", accent:"#6040a0", desc:"Jinoyatchilik olami va adolat kurashi. O'zbek detektiv adabiyotining eng mashhur va ko'p o'qiladigan asari." },
+  { id:28, title:"Ko'hna dunyo", author:"Said Ahmad", lang:"uz", genre:"hikoya", pages:208, year:1970, color:"#0a2010", accent:"#308060", desc:"O'zbek qishloq hayoti va odamlarining kundalik turmushi haqida teran va samimiy hikoyalar to'plami." },
+  { id:29, title:"Jimjitlik", author:"Shukur Xolmirzayev", lang:"uz", genre:"hikoya", pages:176, year:1968, color:"#201020", accent:"#805080", desc:"Tog' va voha odamlarining hayoti haqida ramziy va falsafiy hikoyalar. O'zbek prozasining nodir namunasi." },
+  { id:30, title:"Bahor qaytmaydi", author:"Omon Muxtor", lang:"uz", genre:"roman", pages:240, year:1975, color:"#102020", accent:"#308080", desc:"Yoshlik va sevgining o'tkinchiligi haqida. Hayot va o'lim, xotira va orzu mavzulari chuqur yoritilgan." },
+  { id:31, title:"Ikki eshik orasi", author:"Erkin A'zam", lang:"uz", genre:"hikoya", pages:192, year:1980, color:"#200a10", accent:"#a04060", desc:"Zamonaviy o'zbek hayotidan olingan keskin psixologik hikoyalar. Erkin A'zamning o'tkir qalami yaqqol seziladi." },
+  { id:32, title:"Alvido, oq kema", author:"Chingiz Aytmatov", lang:"uz", genre:"roman", pages:192, year:1970, color:"#10103a", accent:"#5060d0", desc:"Qirg'iz yozuvchisining o'zbek tiliga tarjima qilingan mo'jizakor romani. Bola va tabiat haqida she'riy proza." },
+  { id:33, title:"Yoz boshi", author:"Ulmas Umarbekov", lang:"uz", genre:"hikoya", pages:160, year:1982, color:"#0a2020", accent:"#2090a0", desc:"O'zbek qishlog'ining yozgi hayoti va odamlar taqdirlari haqida iliq va samimiy hikoyalar to'plami." },
+  { id:34, title:"Meros", author:"Nazar Eshmatov", lang:"uz", genre:"drama", pages:128, year:1985, color:"#1a0a10", accent:"#b04070", desc:"Avlodlar o'rtasidagi meros masalasi, qadriyatlar va yangilik ziddiyati haqidagi dramatik asar." },
+  { id:35, title:"Revizor", author:"Hamid Sulaymon", lang:"uz", genre:"drama", pages:112, year:1960, color:"#100a00", accent:"#907030", desc:"O'zbek dramaturgiyasining nodir namunasi. Jamiyatdagi illatlar hajviy tarzda tasvirlangan ijtimoiy drama." },
+  { id:36, title:"Zamonga tatiydi", author:"Abdulhamid Cho'lpon", lang:"uz", genre:"hikoya", pages:144, year:1926, color:"#001020", accent:"#007080", desc:"Cho'lponning nozik lirik hikoyalari. Istiqlol uchun kurash, sevgi va vatanparvarlik mavzulariga bag'ishlangan." },
+];
+
+const coverColors = {
+  "roman": ["#1e3a5f","#2d1b4e","#1a3d2b","#3d1a1a","#1a1a3d"],
+  "hikoya": ["#2a2a1a","#1a2a2a","#2a1a2a","#1a2a1a","#2a1a1a"],
+  "drama": ["#3a1a0a","#0a1a3a","#1a3a1a","#2a0a2a","#0a2a2a"],
+  "fantastika": ["#0a0a3a","#0a3a0a","#3a0a0a","#1a1a1a","#2a2a0a"]
+};
+
+let currentFilter = 'all';
+let currentSearch = '';
+let modalOpen = false;
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBooks();
+}
+
+function filterBooks() {
+  currentSearch = document.getElementById('search-input').value.toLowerCase();
+  renderBooks();
+}
+
+function getFilteredBooks() {
+  return books.filter(b => {
+    const matchLang = currentFilter === 'all' || b.lang === currentFilter;
+    const matchGenre = !['roman','hikoya','drama','fantastika'].includes(currentFilter) || b.genre === currentFilter;
+    const matchSearch = !currentSearch || b.title.toLowerCase().includes(currentSearch) || b.author.toLowerCase().includes(currentSearch);
+    if (['ru','uz'].includes(currentFilter)) return matchLang && matchSearch;
+    if (['roman','hikoya','drama','fantastika'].includes(currentFilter)) return matchGenre && matchSearch;
+    return matchSearch;
+  });
+}
+
+function renderBooks() {
+  const grid = document.getElementById('books-grid');
+  const filtered = getFilteredBooks();
+  document.getElementById('total-count').textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-results">Kitob topilmadi...</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(b => {
+    const bgColor = b.color;
+    const accentColor = b.accent;
+    const langLabel = b.lang === 'ru' ? 'РУС' : "O'ZB";
+    const langClass = b.lang === 'ru' ? 'lang-ru' : 'lang-uz';
+    return `
+      <div class="book-card" onclick="openModal(${b.id})">
+        <div class="book-cover" style="background: linear-gradient(160deg, ${bgColor} 0%, ${accentColor}33 100%); border: 1px solid ${accentColor}44;">
+          <span class="book-lang-badge ${langClass}">${langLabel}</span>
+          <div style="position:relative; width:100%; height:55%; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:2.5rem; opacity:0.3;">📖</span>
+          </div>
+          <div class="book-cover-title">${b.title}</div>
+          <div class="book-cover-author">${b.author}</div>
+        </div>
+        <div class="book-info">
+          <div class="book-genre">${b.genre.charAt(0).toUpperCase() + b.genre.slice(1)}</div>
+          <div class="book-pages">${b.pages} bet · ${b.year}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openModal(id) {
+  const b = books.find(x => x.id === id);
+  if (!b) return;
+  const langLabel = b.lang === 'ru' ? '🇷🇺 Rus tili' : "🇺🇿 O'zbek tili";
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-inner').innerHTML = `
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;position:relative;width:100%;">
+      <button class="close-btn" onclick="closeModalBtn()" style="position:absolute;top:0;right:0;z-index:10;">✕</button>
+      <div class="modal-cover" style="background:linear-gradient(160deg, ${b.color} 0%, ${b.accent}44 100%); border: 1px solid ${b.accent}66; display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <span style="font-size:3rem;opacity:0.4;">📖</span>
+      </div>
+      <div class="modal-body" style="min-width:180px;">
+        <h2 class="modal-title">${b.title}</h2>
+        <div class="modal-author">${b.author}, ${b.year}</div>
+        <div class="modal-meta">
+          <span class="meta-tag">${langLabel}</span>
+          <span class="meta-tag">${b.genre.charAt(0).toUpperCase() + b.genre.slice(1)}</span>
+          <span class="meta-tag">${b.pages} bet</span>
+        </div>
+        <p class="modal-desc">${b.desc}</p>
+        <button class="read-btn">📖 O'qishni boshlash</button>
+      </div>
+    </div>
+  `;
+  overlay.classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+function closeModalBtn() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+renderBooks();
+</script>
